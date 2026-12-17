@@ -1,6 +1,6 @@
 # Coding agent instructions
 
-This repository is the **Side Chat / 旁敲侧击** plugin for **DeepSeek Harness 0.2.2-rc.5**. Before implementation changes, read:
+This repository is the **Side Chat / 旁敲侧击** plugin for **DeepSeek Harness 0.3.0-rc.3**. Before implementation changes, read:
 
 1. [产品与交互设计](docs/design.md)
 2. [系统架构](docs/architecture.md)

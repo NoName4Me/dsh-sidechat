@@ -1,6 +1,6 @@
 # 产品与交互设计
 
-> **旁敲侧击 / Side Chat** · 面向 DeepSeek Harness `0.2.2-rc.5`
+> **旁敲侧击 / Side Chat** · 面向 DeepSeek Harness `0.3.0-rc.3`
 >
 > 本文描述产品行为与交互设计；Host / Client 分层、RPC 与数据一致性见
 > [系统架构](architecture.md)。

@@ -3,12 +3,11 @@
  * official DSH API surfaces; domain and coordinator tests use structural
  * ports without loading any DSH package.
  *
- * Target: DSH 0.2.2-rc.5.
+ * Target: DSH 0.3.0-rc.3.
  */
 import type { Context } from '@deepseek-ai/cordis'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionId, SessionSeq, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session/fork'
+import { SessionId, SessionSeq, SessionLogOffset, buildForkSeed } from '@deepseek-ai/dsh-session'
 import { SideChatError } from '../domain/errors.ts'
 import type { AgentHandle, AgentOptions } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-agent'
@@ -27,6 +26,35 @@ declare module '@deepseek-ai/dsh-llm' {
 
 /** Real adapters deny *every* tool (including indirect PTC subcalls) by default. */
 const READ_ONLY_DENIAL = 'SideChat: tool execution is disabled for read-only side conversations.'
+
+interface ResolvedModel {
+  readonly provider: string
+  readonly model: string
+  readonly reasoningEffort?: AgentOptions['reasoningEffort']
+}
+
+function resolveAgentModel(sourceAgent: unknown, fallback: ResolvedModel): ResolvedModel {
+  const record = sourceAgent as {
+    model?: { current?: () => Partial<ResolvedModel> | undefined }
+    options?: Partial<ResolvedModel>
+  } | undefined
+  const current = record?.model?.current?.()
+  if (current?.provider && current.model) {
+    return {
+      provider: current.provider,
+      model: current.model,
+      ...(current.reasoningEffort === undefined ? {} : { reasoningEffort: current.reasoningEffort }),
+    }
+  }
+  if (record?.options?.provider && record.options.model) {
+    return {
+      provider: record.options.provider,
+      model: record.options.model,
+      ...(record.options.reasoningEffort === undefined ? {} : { reasoningEffort: record.options.reasoningEffort }),
+    }
+  }
+  return fallback
+}
 
 function wrapAgent(handle: AgentHandle): SideAgentHandle {
   const { agent } = handle
@@ -67,8 +95,7 @@ export class OfficialDshRuntimeBridge implements DshRuntimeBridge {
     const sourceAgent = options.fork
       ? this.ctx.agents.get(SessionId(options.fork.parentSessionId))
       : undefined
-    const current = sourceAgent?.model.current()
-    const selected = current ?? fallback
+    const selected = resolveAgentModel(sourceAgent, fallback)
     const agentOptions: AgentOptions = {
       provider: selected.provider, model: selected.model,
       ...(selected.reasoningEffort === undefined

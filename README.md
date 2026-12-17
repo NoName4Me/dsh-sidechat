@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="DeepSeek Harness 0.2.2-rc.5" src="https://img.shields.io/badge/DSH-0.2.2--rc.5-4F6FE8?style=flat-square">
+  <img alt="DeepSeek Harness 0.3.0-rc.3" src="https://img.shields.io/badge/DSH-0.3.0--rc.3-4F6FE8?style=flat-square">
   <img alt="npm version" src="https://img.shields.io/npm/v/@jonge/dsh-sidechat?style=flat-square">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2E9E6B?style=flat-square">
 </p>
@@ -54,7 +54,7 @@
 
 ## 从源码开发
 
-环境：Node.js ≥ 24.9、pnpm 11.28.5、DSH 0.2.2-rc.5。
+环境：Node.js ≥ 24.9、pnpm 11.28.5、DSH 0.2.1-rc.2 ~ 0.3.0-rc.3（开发基线 `0.3.0-rc.3`）。
 
 ```bash
 git clone https://github.com/NoName4Me/dsh-sidechat.git

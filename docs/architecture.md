@@ -1,6 +1,6 @@
 # 系统架构
 
-> **旁敲侧击 / Side Chat** · 面向 DeepSeek Harness `0.2.2-rc.5`
+> **旁敲侧击 / Side Chat** · 面向 DeepSeek Harness `0.3.0-rc.3`
 >
 > 本文描述**当前源码已经实现的架构**。自动化检查与维护者本地验收状态见
 > [路线图](roadmap.md)。
@@ -304,7 +304,7 @@ Client **不能**输出裸 ESM；React、React DOM 与原生 Primitives 由宿�
 
 CI 已覆盖：
 
-- Node 24 与 DSH `0.2.2-rc.5` 的 TypeScript 检查、Host/Client 打包、Manifest 与 npm pack 检查。
+- Node 24 与 DSH `0.3.0-rc.3` 的 TypeScript 检查、Host/Client 打包、Manifest 与 npm pack 检查。
 - 领域状态机、持久化幂等、Coordinator 授权、RPC owner 校验、历史投影、Session 适配与官方桥接契约。
 - DSH Web Profile 安装、Host 激活、浏览器 Cookie 认证、`/sidechat/list` 认证 RPC 可达，以及匿名请求被拒绝。
 

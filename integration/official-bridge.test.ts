@@ -84,6 +84,34 @@ describe('OfficialDshRuntimeBridge integration contract', () => {
     assert.deepEqual(f.calls.map(call => call[0]), ['archive', 'unarchive'])
   })
 
+  it('builds a fork seed using DSH session buildForkSeed', async () => {
+    const f = mockContext()
+    const bridge = new OfficialDshRuntimeBridge(f.context)
+    const events = [
+      { seq: 0, time: 1000, type: 'turn/start', data: {} },
+      { seq: 1, time: 1001, type: 'turn/end', data: { reason: { kind: 'completed' } } },
+    ]
+    await bridge.create({
+      sessionId: 'session-sidechat-fork',
+      fork: {
+        parentSessionId: 'parent-test',
+        eventCount: 2,
+        persistedCount: 2,
+        events,
+      },
+    })
+    const createCall = f.calls.find(call => call[0] === 'create')
+    assert.ok(createCall)
+    const createOptions = createCall[1]
+    assert.equal(createOptions.meta.isSeeded, true)
+    assert.equal(createOptions.inheritedEventCount, 2)
+    assert.equal(createOptions.parentSource.sessionId, 'parent-test')
+    assert.equal(createOptions.parentSource.endSeq, 2)
+    assert.equal(createOptions.seed.length, 3)
+    assert.equal(createOptions.seed[2].type, 'session/end-seed')
+    assert.equal(createOptions.seed[2].data.inherited, true)
+  })
+
   it('attaches a promoted Session to its parent workspace before publishing it', async () => {
     const f = mockContext()
     const bridge = new OfficialDshRuntimeBridge(f.context)

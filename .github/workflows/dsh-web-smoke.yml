@@ -34,7 +34,7 @@ jobs:
           pnpm pack --pack-destination dist
           ls -la dist
       - name: Check official DSH CLI
-        run: pnpm dlx @deepseek-ai/dsh@0.2.2-rc.5 --version
+        run: pnpm dlx @deepseek-ai/dsh@0.3.0-rc.3 --version
       - name: Install SideChat into a clean DSH Web Profile
         env:
           DSH_HOME: ${{ runner.temp }}/sidechat-smoke-home
@@ -42,14 +42,14 @@ jobs:
         run: |
           pkg="$(find dist -name '*.tgz' -type f -print -quit)"
           test -n "$pkg"
-          pnpm dlx @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile web add "$(realpath "$pkg")"
+          pnpm dlx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add "$(realpath "$pkg")"
       - name: Verify authenticated SideChat Host RPC
         env:
           DSH_HOME: ${{ runner.temp }}/sidechat-smoke-home
           CI: "true"
         run: |
           set -euo pipefail
-          pnpm dlx @deepseek-ai/dsh@0.2.2-rc.5 --profile web --no-open --port 31973 > dsh-web-smoke.log 2>&1 &
+          pnpm dlx @deepseek-ai/dsh@0.3.0-rc.3 --profile web --no-open --port 31973 > dsh-web-smoke.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
 

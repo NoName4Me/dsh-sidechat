@@ -2,7 +2,7 @@
 
 ## 1. 基线
 
-- 宿主：**DeepSeek Harness `0.2.2-rc.5`**。
+- 宿主：支持 **DeepSeek Harness `0.2.1-rc.2` ~ `0.3.0-rc.3`**（开发基线 **`0.3.0-rc.3`**）。
 - Node.js **≥ 24.9**、pnpm **11.28.5**、TypeScript strict。
 - `pnpm-lock.yaml` 必须入库；CI 使用 `pnpm install --frozen-lockfile`。
 - 插件通过 Cordis `apply(ctx)` 与 `cordis.patch.yml` 安装，保持宿主扩展边界。

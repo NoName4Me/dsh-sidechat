@@ -9,7 +9,10 @@ export interface SourceLocation {
 }
 function textOf(row: HTMLElement): string {
   const sources = row.querySelectorAll<HTMLElement>('[data-text-interaction-source]')
-  return Array.from(sources).map(node => node.textContent?.trim() ?? '').filter(Boolean).join(' ')
+  if (sources.length > 0) {
+    return Array.from(sources).map(node => node.textContent?.trim() ?? '').filter(Boolean).join(' ')
+  }
+  return row.textContent?.trim() ?? ''
 }
 export function locateSource(messageId: string, selectedText?: string): SourceLocation | null {
   const action = Array.from(document.querySelectorAll<HTMLElement>('[data-sidechat-anchor]'))
@@ -39,8 +42,8 @@ export function locateSource(messageId: string, selectedText?: string): SourceLo
   }
   const sources = Array.from(row.querySelectorAll<HTMLElement>('[data-text-interaction-source]'))
   const source = selectedText
-    ? sources.find(node => locateQuote(node, selectedText)) ?? null
-    : sources.at(-1) ?? null
+    ? sources.find(node => locateQuote(node, selectedText)) ?? (locateQuote(row, selectedText) ? row : null)
+    : sources.at(-1) ?? row
   return { action, row, source }
 }
 export function sourceExcerpt(messageId: string): string | undefined {
